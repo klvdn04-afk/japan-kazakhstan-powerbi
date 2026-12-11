@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a9fa0bde88fd62013b66",
+  "position": {
+    "x": 518.57142857142856,
+    "y": 458.57142857142861,
+    "z": 10000,
+    "height": 160,
+    "width": 220,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WB_Macro"
+                    }
+                  },
+                  "Property": "Объем Казахстана"
+                }
+              },
+              "queryRef": "WB_Macro.Объем Казахстана",
+              "nativeQueryRef": "Объем Казахстана"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

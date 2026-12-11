@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9f56f3c8efc6f44eee49",
+  "position": {
+    "x": 1002.8571428571429,
+    "y": 458.57142857142861,
+    "z": 9000,
+    "height": 159,
+    "width": 287.14285714285717,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WB_Macro"
+                    }
+                  },
+                  "Property": "Доля Казахстана"
+                }
+              },
+              "queryRef": "WB_Macro.Доля Казахстана",
+              "nativeQueryRef": "Доля Казахстана",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "lockAspect": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e620b331055efe025df4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "WB_Macro"
+              }
+            },
+            "Property": "Доля Казахстана"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

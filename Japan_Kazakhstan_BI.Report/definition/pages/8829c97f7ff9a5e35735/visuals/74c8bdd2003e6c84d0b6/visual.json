@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "74c8bdd2003e6c84d0b6",
+  "position": {
+    "x": 280,
+    "y": 458.57142857142861,
+    "z": 2000,
+    "height": 160,
+    "width": 238.57142857142858,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WB_Macro"
+                    }
+                  },
+                  "Property": "Объем Японии"
+                }
+              },
+              "queryRef": "WB_Macro.Объем Японии",
+              "nativeQueryRef": "Объем Японии"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "56e41175bdfa003b390c",
+  "position": {
+    "x": 0,
+    "y": 194.28571428571431,
+    "z": 2001,
+    "height": 165.71428571428572,
+    "width": 720,
+    "tabOrder": 2001
+  },
+  "visual": {
+    "visualType": "funnel",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "headlines_scored"
+                    }
+                  },
+                  "Property": "sentiment_label"
+                }
+              },
+              "queryRef": "headlines_scored.sentiment_label",
+              "nativeQueryRef": "sentiment_label",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "headlines_scored"
+                        }
+                      },
+                      "Property": "headline"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(headlines_scored.headline)",
+              "nativeQueryRef": "Количество headline"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "headlines_scored"
+                      }
+                    },
+                    "Property": "headline"
+                  }
+                },
+                "Function": 5
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b329a8d32e219893ce7a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "headlines_scored"
+              }
+            },
+            "Property": "sentiment_label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b0b47640b596f9bbd2e9",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "headlines_scored"
+                  }
+                },
+                "Property": "headline"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

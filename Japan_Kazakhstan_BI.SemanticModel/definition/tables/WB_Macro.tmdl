@@ -1,0 +1,101 @@
+table WB_Macro
+	lineageTag: 27197943-fa21-4721-95d5-e61be7683346
+
+	measure 'Общий объем' = SUM(WB_Macro[Value])
+		formatString: 0
+		lineageTag: 38d62434-7f74-46f7-8ffb-3cd1193c38f0
+
+	measure 'Объем Японии' = CALCULATE([Общий объем], WB_Macro[Country_Code] = "JPN")
+		formatString: 0
+		lineageTag: 99f420a0-569c-447f-81ed-5f3d06702a08
+
+	measure 'Доля Японии' = DIVIDE([Объем Японии], [Общий объем], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 446ab11d-3aa9-48b9-94b8-ef7f633a1cc4
+
+	measure 'Изменение г/г %' =
+			
+			VAR TekGod = MAX(Dim_Year[Year])
+			VAR PredZnach = CALCULATE([Общий объем], Dim_Year[Year] = TekGod - 1)
+			RETURN DIVIDE([Общий объем] - PredZnach, PredZnach)
+		lineageTag: ba72be2f-6230-4510-b1e9-d33e6f9dbae0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ранг года' = RANKX(ALLSELECTED(Dim_Year[Year]), [Общий объем], , DESC, Dense)
+		formatString: 0
+		lineageTag: 0a098450-a2fb-4a30-beae-acb7ab7802f7
+
+	measure 'Объем Казахстана' = CALCULATE([Общий объем], WB_Macro[Country_Code] = "KAZ")
+		formatString: 0
+		lineageTag: 9eca9e31-8a19-46e7-98cf-eae4f0a47a7f
+
+	measure 'Доля Казахстана' = DIVIDE([Объем Казахстана], [Общий объем], 0)
+		lineageTag: 524210d6-cf2b-4953-b964-d04fd76dacf9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country
+		dataType: string
+		lineageTag: 45c25bb6-a347-4643-8336-05e861276821
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country_Code
+		dataType: string
+		lineageTag: 05a4f39c-4ec0-4bb7-b1ae-146533ee54cc
+		summarizeBy: none
+		sourceColumn: Country_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator_Code
+		dataType: string
+		lineageTag: ac01dde1-96ef-4568-a2d7-a550d20ee2d6
+		summarizeBy: none
+		sourceColumn: Indicator_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator
+		dataType: string
+		lineageTag: 1cf35a8f-8f2e-48bf-9010-751224a01bef
+		summarizeBy: none
+		sourceColumn: Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: be1385fb-e322-4888-9db5-bf211264558c
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: 4550fae7-def6-432f-90ee-afb54621e38b
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+	partition WB_Macro = m
+		mode: import
+		source =
+				let
+				    Источник = Csv.Document(File.Contents("C:\Users\user\Downloads\wb_2015_2024.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Использовать первую строку в качестве заголовков" = Table.PromoteHeaders(Источник, [PromoteAllScalars=true]),
+				    #"Измененный тип" = Table.TransformColumnTypes(#"Использовать первую строку в качестве заголовков",{{"Year", Int64.Type}, {"Value", Int64.Type}})
+				in
+				    #"Измененный тип"
+
+	annotation PBI_NavigationStepName = Навигация
+
+	annotation PBI_ResultType = Table
+

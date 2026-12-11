@@ -1,0 +1,17 @@
+table Dim_Year
+	lineageTag: fd295e85-bd9f-4155-bfcd-af6005b2cb38
+
+	column Year
+		formatString: 0
+		lineageTag: e15ab5f7-cf4a-4d88-a701-b162df67dfb2
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Year = calculated
+		mode: import
+		source = GENERATESERIES(2015, 2024, 1)
+
+	annotation PBI_Id = aa7668cc8dfc4f0784af4b1c3792e040
+

@@ -1,0 +1,19 @@
+relationship 66e826ff-8e86-70b7-ff54-1a7215b2eb64
+	fromColumn: WB_Macro.Year
+	toColumn: Dim_Year.Year
+
+relationship 4d2d0346-a403-47bc-a32c-5e083e31db09
+	joinOnDateBehavior: datePartOnly
+	fromColumn: headlines_scored.date
+	toColumn: LocalDateTable_05d2d94c-ecad-4aa8-92b2-fa466fefd6d3.Date
+
+relationship 05c080d5-008c-4798-a003-c8a94360f7d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: headlines_scored.date_parsed
+	toColumn: LocalDateTable_9b3a278e-8213-4826-a7ff-73671f805f1f.Date
+
+relationship 4784f719-1e30-4699-b5d1-7f1bfcff0290
+	joinOnDateBehavior: datePartOnly
+	fromColumn: headlines_scored.month_start
+	toColumn: LocalDateTable_a7493d1b-3452-4a17-885f-71ae8db24ab6.Date
+

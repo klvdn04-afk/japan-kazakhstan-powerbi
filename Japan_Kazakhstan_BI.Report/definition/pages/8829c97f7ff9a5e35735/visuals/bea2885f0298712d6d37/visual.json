@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bea2885f0298712d6d37",
+  "position": {
+    "x": 1289.7435897435896,
+    "y": 458.97435897435895,
+    "z": 4000,
+    "height": 158.97435897435898,
+    "width": 630.76923076923072,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Arithmetic": {
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "WB_Macro"
+                        }
+                      },
+                      "Property": "Изменение г/г %"
+                    }
+                  },
+                  "Right": {
+                    "ScopedEval": {
+                      "Expression": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "WB_Macro"
+                            }
+                          },
+                          "Property": "Изменение г/г %"
+                        }
+                      },
+                      "Scope": []
+                    }
+                  },
+                  "Operator": 3
+                }
+              },
+              "queryRef": "WB_Macro.Изменение г/г %",
+              "nativeQueryRef": "%GT Изменение г/г %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,25 @@
+model Model
+	culture: ru-RU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ko-KR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["WB_Macro","headlines_scored"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table WB_Macro
+ref table Dim_Year
+ref table headlines_scored
+ref table DateTableTemplate_c8e496c1-7c64-4b6b-b4ab-6a67744bc79b
+ref table LocalDateTable_05d2d94c-ecad-4aa8-92b2-fa466fefd6d3
+ref table LocalDateTable_9b3a278e-8213-4826-a7ff-73671f805f1f
+ref table LocalDateTable_a7493d1b-3452-4a17-885f-71ae8db24ab6
+
+ref cultureInfo ru-RU
+

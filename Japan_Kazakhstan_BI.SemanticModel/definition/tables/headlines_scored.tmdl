@@ -1,0 +1,105 @@
+table headlines_scored
+	lineageTag: 82d381bc-9d29-4f81-b94f-1b31f2453a29
+
+	column headline
+		dataType: string
+		lineageTag: 46c028de-e0aa-4988-8d1a-7eb3a5f370aa
+		summarizeBy: none
+		sourceColumn: headline
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b8d605a3-2c88-45d7-8c4f-a5f60ce65316
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 4d2d0346-a403-47bc-a32c-5e083e31db09
+			defaultHierarchy: LocalDateTable_05d2d94c-ecad-4aa8-92b2-fa466fefd6d3.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column source
+		dataType: string
+		lineageTag: 93f38d18-3481-4403-bab1-d5fc790d261a
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: c6b4a310-9616-48f2-8bf7-335643b56cf4
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_parsed
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c4f53a14-1c61-4f34-8d23-9a62a270a0f8
+		summarizeBy: none
+		sourceColumn: date_parsed
+
+		variation Variation
+			isDefault
+			relationship: 05c080d5-008c-4798-a003-c8a94360f7d2
+			defaultHierarchy: LocalDateTable_9b3a278e-8213-4826-a7ff-73671f805f1f.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73bcf756-5932-4d09-a07e-ce96bd4cea15
+		summarizeBy: none
+		sourceColumn: month_start
+
+		variation Variation
+			isDefault
+			relationship: 4784f719-1e30-4699-b5d1-7f1bfcff0290
+			defaultHierarchy: LocalDateTable_a7493d1b-3452-4a17-885f-71ae8db24ab6.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sentiment_score
+		dataType: double
+		lineageTag: ebb1d850-8114-4dc7-a4e5-f469d82de1d9
+		summarizeBy: none
+		sourceColumn: sentiment_score
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sentiment_label
+		dataType: string
+		lineageTag: f1efcca2-9796-4264-b71d-62f7345216ad
+		summarizeBy: none
+		sourceColumn: sentiment_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition headlines_scored = m
+		mode: import
+		source =
+				let
+				    Источник = Csv.Document(File.Contents("C:\Users\user\Downloads\headlines_scored.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Использовать первую строку в качестве заголовков" = Table.PromoteHeaders(Источник, [PromoteAllScalars=true]),
+				    #"Тип изменения" = Table.TransformColumnTypes(#"Использовать первую строку в качестве заголовков",{{"headline", type text}, {"date", type date}, {"source", type text}, {"url", type text}, {"date_parsed", type date}, {"month_start", type date}, {"sentiment_score", type number}, {"sentiment_label", type text}})
+				in
+				    #"Тип изменения"
+
+	annotation PBI_ResultType = Table
+
